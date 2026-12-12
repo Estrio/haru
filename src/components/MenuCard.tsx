@@ -18,6 +18,7 @@ function MenuCard({ item }: MenuCardProps) {
         className="menu-image"
         src={item.image}
         alt={item.name}
+        loading="lazy"
       />
 
       <p className="menu-category">{item.category}</p>

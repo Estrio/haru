@@ -7,7 +7,9 @@ import MenuCard from "./MenuCard";
 
 const categories: ("All" | MenuCategory)[] = [
   "All",
-  "Main Dish",
+  "Mains",
+  "Small Plates",
+  "Desserts",
   "Drinks",
 ];
 
