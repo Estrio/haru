@@ -12,6 +12,10 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  color-scheme: light;
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -126,11 +130,47 @@ a {
 ======================================== */
 
 .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 64px;
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 110px 8% 120px;
-  text-align: center;
+  padding: 80px 8% 100px;
+  text-align: left;
+}
+
+.hero-text {
+  min-width: 0;
+}
+
+.hero-image {
+  position: relative;
+  min-width: 0;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  box-shadow: 0 24px 48px rgba(37, 40, 32, 0.12);
+}
+
+.hero-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background-color: rgba(255, 254, 250, 0.94);
+  color: #263b2d;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .hero .eyebrow {
@@ -143,7 +183,7 @@ a {
   font-size: clamp(48px, 7vw, 88px);
   line-height: 1.05;
   letter-spacing: -4px;
-  text-align: center;
+  text-align: left;
 }
 
 .hero h1 span {
@@ -152,17 +192,17 @@ a {
 
 .hero-description {
   max-width: 480px;
-  margin: 28px auto;
+  margin: 28px 0;
   color: #66695f;
   font-size: 17px;
   line-height: 1.8;
-  text-align: center;
+  text-align: left;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 16px;
 }
@@ -191,6 +231,8 @@ a {
 .secondary-button {
   color: #263b2d;
   border: 1px solid #d8d8cc;
+  background-color: transparent;
+  cursor: pointer;
 }
 
 .secondary-button:hover {
@@ -390,11 +432,10 @@ a {
 
 .about-content h2 {
   margin: 16px 0 24px;
-  color: #203c2e;
-  font-family: Georgia, serif;
-  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  color: #252820;
+  font-size: clamp(32px, 4vw, 48px);
   line-height: 1.15;
-  font-weight: 400;
+  letter-spacing: -1.5px;
 }
 
 .about-content > p:not(.eyebrow) {
@@ -438,10 +479,9 @@ a {
 
 .reservation-section h2 {
   margin: 12px 0;
-  color: #203c2e;
-  font-family: Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 400;
+  color: #252820;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -1.5px;
 }
 
 .reservation-description {
@@ -504,6 +544,111 @@ a {
   background-color: #345640;
 }
 
+.reservation-field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-note {
+  grid-column: 1 / -1;
+  margin: -6px 0 0;
+  color: #7a7d72;
+  font-size: 13px;
+  text-align: center;
+}
+
+.reservation-success {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  border: 1px solid #d8d8cb;
+  border-radius: 8px;
+  background-color: #fffefa;
+}
+
+.reservation-success .eyebrow {
+  margin-bottom: 12px;
+}
+
+.reservation-success h3 {
+  margin: 0 0 12px;
+  color: #203c2e;
+  font-size: 26px;
+}
+
+.reservation-success p {
+  margin: 0 0 10px;
+  color: #4f5248;
+  line-height: 1.7;
+}
+
+.reservation-success .demo-note {
+  margin-bottom: 24px;
+  color: #7a7d72;
+  font-size: 14px;
+}
+
+
+/* ========================================
+   9b. VISIT SECTION
+======================================== */
+
+.visit-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 64px;
+  padding: 100px 8%;
+  background-color: #fffefa;
+}
+
+.visit-content h2 {
+  margin: 0 0 32px;
+  color: #252820;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -1.5px;
+}
+
+.visit-details {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 8px;
+}
+
+.visit-details h3 {
+  margin: 0 0 6px;
+  color: #758568;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.visit-details p {
+  margin: 0;
+  color: #4f5248;
+  line-height: 1.7;
+}
+
+.sample-note {
+  margin: 22px 0 0;
+  color: #8a8d82;
+  font-size: 13px;
+}
+
+.visit-map {
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid #e8e5dc;
+  border-radius: 8px;
+}
+
+.visit-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border: 0;
+}
+
 
 /* ========================================
    10. FOOTER
@@ -524,9 +669,9 @@ a {
 
 .footer-top h2 {
   margin: 0 0 12px;
-  font-family: Georgia, serif;
-  font-size: 2.4rem;
-  font-weight: 400;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
 }
 
 .footer-top h2 span {
@@ -592,6 +737,11 @@ a {
     gap: 36px;
   }
 
+  .hero,
+  .visit-section {
+    gap: 40px;
+  }
+
   .footer-top {
     grid-template-columns: 1.3fr 1fr;
   }
@@ -611,7 +761,26 @@ a {
   }
 
   .hero {
-    padding: 85px 6% 90px;
+    grid-template-columns: 1fr;
+    padding: 56px 6% 80px;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+
+  .hero-image img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .visit-section {
+    grid-template-columns: 1fr;
+    padding: 75px 6%;
+  }
+
+  .visit-map,
+  .visit-map iframe {
+    min-height: 320px;
   }
 
   .hero h1 {
@@ -682,7 +851,8 @@ a {
   }
 
   .hero {
-    padding: 70px 6% 75px;
+    gap: 32px;
+    padding: 40px 6% 64px;
   }
 
   .hero h1 {
@@ -749,8 +919,14 @@ a {
     gap: 18px;
   }
 
-  .reservation-button {
+  .reservation-button,
+  .reservation-field-wide,
+  .form-note {
     grid-column: auto;
+  }
+
+  .visit-section {
+    padding: 60px 6%;
   }
 
   .footer-top {
